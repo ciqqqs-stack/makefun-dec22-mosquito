@@ -4,10 +4,10 @@ import os
 from pathlib import Path
 
 # The joke names the time, the place, and the bite spot, then lands
-# the punchline: she treated the sleeper as dinner plus a concert.
+# the punchline as the mosquito's five-star review of its host.
 ENTRY = (
-    "3:07 a.m. by your headboard: bit your left ankle, then buzzed "
-    "your ear. Dinner first, concert after."
+    "3:07 a.m., headboard: bit your left ankle, buzzed in your ear: "
+    "'Five stars. Would bite again.'"
 )
 
 
@@ -19,6 +19,7 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    assert len(ENTRY) <= 100, f"entry is {len(ENTRY)} chars, limit is 100"
     target = output_path()
     target.write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)  # echo for local verification
